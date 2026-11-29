@@ -64,5 +64,3 @@ Travel Wrapped aims to become a fun way for people to revisit their travel exper
 **Your journeys. Your memories. Your year.**
 
 **Explore Travel Wrapped:** https://travelwrap-iota.vercel.app/
-
-*Travel Wrapped is an independent project built by Soham for the goSTOPS Build Sprint. It is not an official goSTOPS product.*

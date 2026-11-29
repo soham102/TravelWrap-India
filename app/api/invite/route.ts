@@ -36,7 +36,7 @@ function emailHtml(sender: string, message: string, link: string) {
     <a href="${link}" style="display:inline-block;margin-top:24px;background:#ff3366;color:#fff;text-decoration:none;font-weight:bold;padding:14px 22px;border-radius:999px">Create my Travel Wrapped</a>
     <p style="margin:24px 0 0;font-size:12px;color:#9a97b0">Map every city, every state and every memory from your year — then share it.</p>
   </td></tr></table>
-  <p style="font-size:11px;color:#636162;margin-top:16px">Built by Soham for the goSTOPS Build Sprint. Not an official goSTOPS product.<br/>You received this because ${escapeHtml(sender)} entered your email. No further emails will be sent.</p>
+  <p style="font-size:11px;color:#636162;margin-top:16px">You received this because ${escapeHtml(sender)} entered your email. No further emails will be sent.</p>
   </td></tr></table></body></html>`;
 }
 

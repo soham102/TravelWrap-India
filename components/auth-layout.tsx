@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { Disclaimer, Logo } from "@/components/brand";
+import { Logo } from "@/components/brand";
 import { IndiaMapSvg } from "@/components/map/india-map-svg";
 import { statsToPoints } from "@/lib/hooks";
 import { computeWrapped } from "@/lib/wrapped/compute";
@@ -18,7 +18,6 @@ export function AuthLayout({ title, subtitle, children }: { title: string; subti
           {subtitle && <p className="mt-2 text-muted">{subtitle}</p>}
           <div className="mt-8">{children}</div>
         </div>
-        <Disclaimer className="text-center text-muted" />
       </div>
       <div className="grain relative hidden overflow-hidden bg-navy-900 lg:block">
         <div className="absolute -left-32 -top-32 size-[28rem] rounded-full bg-electric-500/40 blur-3xl" />

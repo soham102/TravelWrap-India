@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { DISCLAIMER } from "@/lib/config";
 import { cn } from "@/lib/utils";
 
 export function LogoMark({ className }: { className?: string }) {
@@ -30,10 +29,6 @@ export function Logo({ className, light }: { className?: string; light?: boolean
   );
 }
 
-export function Disclaimer({ className }: { className?: string }) {
-  return <p className={cn("text-xs", className)}>{DISCLAIMER}</p>;
-}
-
 export function SiteFooter({ dark = true }: { dark?: boolean }) {
   return (
     <footer className={cn(dark ? "bg-navy-950 text-cream-200/70" : "bg-cream-200 text-muted")}>
@@ -41,7 +36,6 @@ export function SiteFooter({ dark = true }: { dark?: boolean }) {
         <div>
           <Logo light={dark} />
           <p className="mt-3 max-w-xs text-sm">Your journeys. Your memories. Your year. Turn every trip into a story worth sharing.</p>
-          <Disclaimer className={cn("mt-6 font-semibold", dark ? "text-cream-100" : "text-ink")} />
         </div>
         <nav className="space-y-2 text-sm" aria-label="Product">
           <p className={cn("font-semibold", dark ? "text-cream-100" : "text-ink")}>Product</p>

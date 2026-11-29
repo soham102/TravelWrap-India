@@ -6,8 +6,6 @@ export const SUPABASE_ANON_KEY =
 export const isSupabaseConfigured = Boolean(SUPABASE_URL && SUPABASE_ANON_KEY);
 
 
-export const DISCLAIMER = "Built by Soham for the goSTOPS Build Sprint. Not an official goSTOPS product.";
-
 export const DEFAULT_INVITE_MESSAGE =
   "Hey! I just created my Travel Wrapped 2026. It shows all the places I've explored this year in a beautiful travel story. You should create yours too!";
 

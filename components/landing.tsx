@@ -13,7 +13,6 @@ import { AchievementsSlide, LongestSlide, MostExploredSlide, NumbersSlide, Perso
 import { StoryViewer } from "@/components/story/story-viewer";
 import { buttonVariants } from "@/components/ui/button";
 import { trackOnce } from "@/lib/analytics";
-import { DISCLAIMER } from "@/lib/config";
 import { statsToPoints } from "@/lib/hooks";
 import { cn } from "@/lib/utils";
 import { computeWrapped } from "@/lib/wrapped/compute";
@@ -209,7 +208,6 @@ export function Landing() {
               </div>
             ))}
           </div>
-          <p className="mt-10 text-sm font-semibold text-cream-200/60">{DISCLAIMER}</p>
         </div>
       </section>
 
