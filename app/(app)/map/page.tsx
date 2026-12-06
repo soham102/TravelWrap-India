@@ -8,9 +8,12 @@ import { PageHeader } from "@/components/app-shell";
 import { TRIP_COLORS } from "@/lib/colors";
 import { useAuth } from "@/components/providers";
 import { useExportStage } from "@/components/story/export-stage";
+import { IndiaTracker } from "@/components/map/india-tracker";
+import { citiesFromTrips } from "@/lib/tourism/recommend";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Card, EmptyState, PageLoader, StatTile } from "@/components/ui/misc";
 import { useTrips } from "@/lib/hooks";
+import type { Trip } from "@/lib/types";
 import { STATE_NAMES } from "@/lib/geo/india";
 import { cn, fmtNumber, fmtRange, plural } from "@/lib/utils";
 import { availableYears, computeWrapped, tripYear } from "@/lib/wrapped/compute";
@@ -21,8 +24,33 @@ const LeafletMap = dynamic(() => import("@/components/map/india-map-leaflet"), {
 });
 
 export default function MapPage() {
-  const { profile } = useAuth();
   const { trips, loading } = useTrips();
+  const [view, setView] = React.useState<"tracker" | "year">("tracker");
+  const cities = React.useMemo(() => citiesFromTrips(trips), [trips]);
+  if (loading) return <PageLoader />;
+  return (
+    <div>
+      <div className="mb-6 inline-flex rounded-full bg-white p-1 ring-1 ring-navy-900/10" role="tablist" aria-label="Map view">
+        {([["tracker", "All-time India tracker"], ["year", "Year map & routes"]] as const).map(([k, l]) => (
+          <button key={k} role="tab" aria-selected={view === k} onClick={() => setView(k)} className={cn("rounded-full px-4 py-2 text-sm font-semibold transition", view === k ? "bg-navy-900 text-cream-50" : "text-ink/70 hover:text-ink")}>
+            {l}
+          </button>
+        ))}
+      </div>
+      {view === "tracker" ? (
+        <>
+          <PageHeader eyebrow="India exploration tracker" title="How much of India have you explored?" subtitle="Every state you have logged a trip to, plus places you mark yourself. Tap any state to discover what is there." action={<Link href="/explore" className={buttonVariants({ variant: "dark" })}>Explore India</Link>} />
+          <IndiaTracker cities={cities} />
+        </>
+      ) : (
+        <YearMap trips={trips} />
+      )}
+    </div>
+  );
+}
+
+function YearMap({ trips }: { trips: Trip[] }) {
+  const { profile } = useAuth();
   const years = availableYears(trips);
   const thisYear = new Date().getFullYear();
   const [year, setYear] = React.useState<number | null>(null);
@@ -34,8 +62,6 @@ export default function MapPage() {
     [trips, y],
   );
   const { stage, download, busy } = useExportStage(stats, `travel-wrapped-${y}`);
-
-  if (loading) return <PageLoader />;
 
   if (trips.length === 0)
     return (

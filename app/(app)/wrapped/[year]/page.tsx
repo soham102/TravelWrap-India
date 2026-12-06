@@ -1,11 +1,13 @@
 "use client";
 
-import { ArrowLeft, Camera, Download, FileDown, Play, Plus, RefreshCw, Share2, Shuffle } from "lucide-react";
+import { ArrowLeft, Camera, Compass, Download, FileDown, Play, Plus, RefreshCw, Share2, Shuffle } from "lucide-react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import * as React from "react";
 import { toast } from "sonner";
+import { NextAdventure } from "@/components/explore/next-adventure";
 import { JourneyEntryCard } from "@/components/journey/journey-entry-card";
+import { buildProfile, citiesFromTrips } from "@/lib/tourism/recommend";
 import { useAuth } from "@/components/providers";
 import { COLLAGE_FORMATS, COLLAGE_STYLES, type CollageStyle, collageCap, PhotoCollage } from "@/components/story/collage";
 import { useExportStage } from "@/components/story/export-stage";
@@ -42,6 +44,8 @@ export default function WrappedStudioPage() {
   const journey = React.useMemo(() => buildJourney(trips, year, profile?.full_name ?? null), [trips, year, profile?.full_name]);
   const { stage, download, shareImage, downloadPdf, busy, capture } = useExportStage(stats, `travel-wrapped-${year}`, { collageSeed, collageStyle });
   const publicUrl = usePublicUrl(record ?? null);
+  const allCities = React.useMemo(() => citiesFromTrips(trips), [trips]);
+  const trackerStates = React.useMemo(() => buildProfile({ cities: allCities }).visitedStates.size, [allCities]);
 
   React.useEffect(() => {
     if (!valid) return;
@@ -107,6 +111,15 @@ export default function WrappedStudioPage() {
           onDownload={(i) => download(`slide:${i}`)}
           onShare={(i) => shareImage(`slide:${i}`, text, publicUrl ?? undefined)}
           busyIndex={busy?.startsWith("slide:") ? Number(busy.split(":")[1]) : null}
+          onComplete={() => track("recap_completed", { year })}
+          endCta={{
+            label: "Your next adventure awaits",
+            onClick: () => {
+              setViewer(null);
+              track("explore_interaction", { action: "story_end_cta", year });
+              requestAnimationFrame(() => document.getElementById("next-adventure")?.scrollIntoView({ behavior: "smooth", block: "start" }));
+            },
+          }}
         />
       )}
 
@@ -139,6 +152,9 @@ export default function WrappedStudioPage() {
               <Button size="lg" variant="glass" onClick={downloadPdf} loading={busy === "pdf"}>
                 <FileDown /> Complete PDF
               </Button>
+              <a href="#next-adventure" className={buttonVariants({ size: "lg", variant: "glass" })}>
+                <Compass /> Where to next?
+              </a>
             </div>
           </div>
           <button onClick={() => setViewer(0)} className="mx-auto w-full max-w-[220px] rotate-2 overflow-hidden rounded-[22px] shadow-2xl ring-4 ring-white/10 transition hover:rotate-0" aria-label="Play story">
@@ -153,6 +169,17 @@ export default function WrappedStudioPage() {
 
       {/* Animated travel journey */}
       {journey.stops.length > 0 && <JourneyEntryCard href={`/journey/${year}`} journey={journey} className="mt-6" />}
+
+      {/* Where have I travelled → where should I travel next */}
+      <div id="next-adventure" className="mt-10 scroll-mt-24 rounded-[32px] bg-cream-200/70 p-5 sm:p-8">
+        <NextAdventure
+          cities={allCities}
+          personality={stats.personality}
+          topCategory={stats.topCategory}
+          source="wrapped"
+          intro={`${stats.personality.title} — ${plural(stats.states.length, "state")} in ${year}, ${plural(trackerStates, "state")} all-time. Here's where India could take you next. Nothing here is somewhere you've already logged.`}
+        />
+      </div>
 
       {/* Story slides */}
       <section className="mt-10">

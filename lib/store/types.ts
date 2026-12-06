@@ -8,6 +8,7 @@ import type {
   WrappedRecord,
   WrappedSnapshot,
 } from "../types";
+import type { UserPreferences } from "../tourism/types";
 
 export interface InviteResult {
   delivery: "email" | "mailto";
@@ -51,6 +52,10 @@ export interface Store {
   listWrapped(): Promise<WrappedRecord[]>;
   saveWrapped(year: number, snapshot: WrappedSnapshot): Promise<WrappedRecord>;
   setWrappedPublic(id: string, isPublic: boolean): Promise<WrappedRecord>;
+
+  // Travel preferences, places marked visited, wishlist and insights consent
+  getPreferences(): Promise<UserPreferences>;
+  savePreferences(prefs: UserPreferences): Promise<UserPreferences>;
 
   // Invitations
   listInvitations(): Promise<Invitation[]>;

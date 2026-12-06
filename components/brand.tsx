@@ -32,10 +32,11 @@ export function Logo({ className, light }: { className?: string; light?: boolean
 export function SiteFooter({ dark = true }: { dark?: boolean }) {
   return (
     <footer className={cn(dark ? "bg-navy-950 text-cream-200/70" : "bg-cream-200 text-muted")}>
-      <div className="mx-auto grid grid-cols-1 max-w-6xl gap-8 px-5 py-12 sm:grid-cols-[1.5fr_1fr_1fr]">
+      <div className="mx-auto grid grid-cols-1 max-w-6xl gap-8 px-5 py-12 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr]">
         <div>
           <Logo light={dark} />
-          <p className="mt-3 max-w-xs text-sm">Your journeys. Your memories. Your year. Turn every trip into a story worth sharing.</p>
+          <p className="mt-3 max-w-xs text-sm">Every journey tells a story. Every story inspires a new journey.</p>
+          <p className="mt-3 max-w-xs text-xs opacity-70">An independent platform. Not affiliated with or endorsed by the Ministry of Tourism, Government of India, or any state tourism board.</p>
         </div>
         <nav className="space-y-2 text-sm" aria-label="Product">
           <p className={cn("font-semibold", dark ? "text-cream-100" : "text-ink")}>Product</p>
@@ -43,15 +44,23 @@ export function SiteFooter({ dark = true }: { dark?: boolean }) {
           <Link href="/signup" className="block hover:underline">Create my Travel Wrapped</Link>
           <Link href="/#how" className="block hover:underline">How it works</Link>
         </nav>
+        <nav className="space-y-2 text-sm" aria-label="Discover">
+          <p className={cn("font-semibold", dark ? "text-cream-100" : "text-ink")}>Discover</p>
+          <Link href="/explore" className="block hover:underline">Explore India</Link>
+          <Link href="/campaigns" className="block hover:underline">Campaigns</Link>
+          <Link href="/india" className="block hover:underline">India Travel Wrapped</Link>
+          <Link href="/insights" className="block hover:underline">Tourism Insights (demo)</Link>
+        </nav>
         <nav className="space-y-2 text-sm" aria-label="Account">
           <p className={cn("font-semibold", dark ? "text-cream-100" : "text-ink")}>Account</p>
           <Link href="/login" className="block hover:underline">Log in</Link>
           <Link href="/dashboard" className="block hover:underline">Dashboard</Link>
-          <Link href="/#privacy" className="block hover:underline">Privacy</Link>
+          <Link href="/privacy" className="block hover:underline">Privacy & data use</Link>
+          <Link href="/credits" className="block hover:underline">Photo credits</Link>
         </nav>
       </div>
       <div className={cn("border-t px-5 py-5 text-center text-xs", dark ? "border-white/10" : "border-navy-900/10")}>
-        Map boundaries: DataMeet / Survey of India-aligned. Basemap tiles © Esri, © OpenStreetMap contributors.
+        Map boundaries: DataMeet / Survey of India-aligned. Basemap tiles © Esri, © OpenStreetMap contributors. Destination photos via Wikimedia Commons (see credits).
       </div>
     </footer>
   );

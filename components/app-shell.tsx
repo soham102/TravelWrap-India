@@ -1,6 +1,6 @@
 "use client";
 
-import { Gift, Home, LogOut, Map, Plane, Sparkles, User } from "lucide-react";
+import { Compass, Gift, Home, LogOut, Map, Plane, Sparkles } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import * as React from "react";
@@ -14,7 +14,15 @@ const NAV = [
   { href: "/trips", label: "Trips", icon: Plane },
   { href: "/map", label: "Map", icon: Map },
   { href: "/wrapped", label: "Wrapped", icon: Sparkles },
+  { href: "/explore", label: "Explore India", icon: Compass },
   { href: "/invite", label: "Invite", icon: Gift },
+];
+const MOBILE_NAV = [
+  { href: "/dashboard", label: "Home", icon: Home },
+  { href: "/trips", label: "Trips", icon: Plane },
+  { href: "/map", label: "My India", icon: Map },
+  { href: "/wrapped", label: "Wrapped", icon: Sparkles },
+  { href: "/explore", label: "Explore", icon: Compass },
 ];
 
 export function AppShell({ children }: { children: React.ReactNode }) {
@@ -48,7 +56,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const active = (href: string) => pathname === href || pathname.startsWith(href + "/");
 
   return (
-    <div className="min-h-screen pb-24 sm:pb-0">
+    <div className="min-h-screen pb-24 lg:pb-0">
       {store.mode === "local" && (
         <div className="bg-electric-500 px-4 py-1.5 text-center text-xs font-semibold text-white">
           Local mode — your data is saved in this browser only. Connect Supabase to sync across devices.
@@ -57,13 +65,13 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <header className="sticky top-0 z-40 border-b border-navy-900/8 bg-cream-100/85 backdrop-blur">
         <div className="mx-auto flex h-16 max-w-6xl items-center gap-6 px-4 sm:px-6">
           <Logo />
-          <nav className="hidden flex-1 items-center gap-1 sm:flex" aria-label="Main">
+          <nav className="hidden flex-1 items-center gap-1 lg:flex" aria-label="Main">
             {NAV.map((n) => (
               <Link
                 key={n.href}
                 href={n.href}
                 className={cn(
-                  "rounded-full px-4 py-2 text-sm font-semibold transition",
+                  "rounded-full px-3.5 py-2 text-sm font-semibold transition",
                   active(n.href) ? "bg-navy-900 text-cream-100" : "text-ink/70 hover:bg-navy-900/5 hover:text-ink",
                 )}
               >
@@ -100,10 +108,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <main className="mx-auto w-full max-w-6xl px-4 py-6 sm:px-6 sm:py-10">{children}</main>
 
       <nav
-        className="fixed inset-x-3 bottom-3 z-40 flex items-center justify-around rounded-full bg-navy-900 px-2 py-2 shadow-2xl sm:hidden"
+        className="fixed inset-x-3 bottom-3 z-40 flex items-center justify-around rounded-full bg-navy-900 px-2 py-2 shadow-2xl lg:hidden"
         aria-label="Main"
       >
-        {[...NAV.slice(0, 4), { href: "/profile", label: "Me", icon: User }].map((n) => (
+        {MOBILE_NAV.map((n) => (
           <Link
             key={n.href}
             href={n.href}

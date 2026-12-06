@@ -16,7 +16,13 @@ export function StoryViewer({
   embedded = false,
   startAt = 0,
   busyIndex,
+  onComplete,
+  endCta,
 }: {
+  /** Called once when the viewer reaches the final slide (recap completion). */
+  onComplete?: () => void;
+  /** Call to action shown on the final slide — e.g. "Your next adventure awaits". */
+  endCta?: { label: string; onClick: () => void };
   s: StoryData;
   onClose?: () => void;
   onDownload?: (index: number) => void;
@@ -78,6 +84,14 @@ export function StoryViewer({
     else if (info.offset.x > 50 || info.velocity.x > 400) go(-1);
   };
 
+  const completed = React.useRef(false);
+  React.useEffect(() => {
+    if (index === last && !completed.current) {
+      completed.current = true;
+      onComplete?.();
+    }
+  }, [index, last, onComplete]);
+
   const Slide = SLIDES[index].C;
 
   const frame = (
@@ -133,6 +147,17 @@ export function StoryViewer({
   );
 
   const controls = (
+    <>
+    {endCta && index === last && (
+      <motion.button
+        initial={{ opacity: 0, y: 8 }}
+        animate={{ opacity: 1, y: 0 }}
+        onClick={endCta.onClick}
+        className="mx-auto mt-4 flex h-12 items-center gap-2 rounded-full bg-sun-400 px-6 text-sm font-bold text-navy-950 shadow-lg transition hover:bg-[#ffd633]"
+      >
+        {endCta.label} <ChevronRight className="size-4" />
+      </motion.button>
+    )}
     <div className="mt-4 flex items-center justify-center gap-2">
       <button onClick={() => go(-1)} disabled={index === 0} className="grid size-11 place-items-center rounded-full bg-white/10 text-white transition hover:bg-white/20 disabled:opacity-30" aria-label="Previous">
         <ChevronLeft className="size-5" />
@@ -151,6 +176,7 @@ export function StoryViewer({
         <ChevronRight className="size-5" />
       </button>
     </div>
+    </>
   );
 
   if (embedded)

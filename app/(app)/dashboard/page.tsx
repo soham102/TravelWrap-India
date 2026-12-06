@@ -1,12 +1,15 @@
 "use client";
 
-import { ArrowRight, Gift, Globe, Map as MapIcon, Plane, Plus, Settings, Sparkles, Wand2 } from "lucide-react";
+import { ArrowRight, Compass, Gift, Globe, Map as MapIcon, Plane, Plus, Settings, Sparkles, Wand2 } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import * as React from "react";
 import { toast } from "sonner";
 import { PageHeader } from "@/components/app-shell";
+import { NextAdventure } from "@/components/explore/next-adventure";
 import { JourneyEntryCard } from "@/components/journey/journey-entry-card";
+import { buildProfile, citiesFromTrips } from "@/lib/tourism/recommend";
+import { usePreferences } from "@/lib/tourism/use-preferences";
 import { IndiaMapSvg } from "@/components/map/india-map-svg";
 import { useAuth } from "@/components/providers";
 import { Button, buttonVariants } from "@/components/ui/button";
@@ -40,6 +43,9 @@ export default function DashboardPage() {
   const stats = React.useMemo(() => computeWrapped(trips, year, profile?.full_name ?? null), [trips, year, profile?.full_name]);
   const record = wrapped.find((w) => w.year === year);
   const journey = React.useMemo(() => buildJourney(trips, year, profile?.full_name ?? null), [trips, year, profile?.full_name]);
+  const { prefs, loading: prefsLoading } = usePreferences();
+  const allCities = React.useMemo(() => citiesFromTrips(trips), [trips]);
+  const lifetime = React.useMemo(() => buildProfile({ cities: allCities, prefs }), [allCities, prefs]);
 
   const importSample = async () => {
     setImporting(true);
@@ -74,8 +80,11 @@ export default function DashboardPage() {
               <h2 className="font-display text-3xl font-extrabold leading-tight sm:text-4xl">Your {thisYear} map is still blank.</h2>
               <p className="mt-3 text-cream-200/80">Add the places you went this year — a weekend in Lonavala counts! Every trip lights up your India map.</p>
               <div className="mt-6 flex flex-wrap gap-3">
-                <Link href="/trips/new" className={buttonVariants({ size: "lg" })}>
-                  <Plus /> Add my first trip
+                <Link href="/onboarding" className={buttonVariants({ size: "lg" })}>
+                  <Compass /> Map where I&apos;ve been
+                </Link>
+                <Link href="/trips/new" className={buttonVariants({ size: "lg", variant: "light" })}>
+                  <Plus /> Add a dated trip
                 </Link>
                 <Button variant="glass" size="lg" onClick={importSample} loading={importing}>
                   <Wand2 /> Try with sample trips
@@ -140,6 +149,17 @@ export default function DashboardPage() {
         />
       </div>
 
+      {!prefsLoading && !prefs.onboardedAt && (
+        <Link href="/onboarding" className="mt-6 flex items-center gap-4 rounded-[24px] bg-navy-900 p-4 text-cream-100 transition hover:bg-navy-800 sm:p-5">
+          <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-sun-400 text-navy-950"><Compass className="size-5" /></span>
+          <span className="min-w-0 flex-1">
+            <span className="block font-semibold">Personalise your next adventures</span>
+            <span className="block text-sm text-cream-200/70">Tell us where you&apos;ve been and what you love — two minutes, every question optional.</span>
+          </span>
+          <ArrowRight className="size-5 shrink-0" />
+        </Link>
+      )}
+
       {journey.stops.length > 0 && <JourneyEntryCard href={`/journey/${year}`} journey={journey} compact className="mt-6" />}
 
       <div className="mt-6 grid grid-cols-1 gap-4 lg:grid-cols-3">
@@ -197,6 +217,22 @@ export default function DashboardPage() {
           <QuickLink href="/invite" icon={<Gift />} title="Invitations" body={invites.length ? `${accepted} joined · ${pending} pending` : "Invite friends to make theirs"} />
           <QuickLink href="/profile" icon={<Settings />} title="Profile settings" body={profile?.email ?? ""} />
         </div>
+      </div>
+
+      {/* India tracker summary */}
+      <Link href="/map" className="mt-4 flex flex-col gap-4 rounded-[28px] bg-white p-5 ring-1 ring-navy-900/8 transition hover:ring-navy-900/20 sm:flex-row sm:items-center">
+        <div className="flex-1">
+          <p className="text-xs font-bold uppercase tracking-[0.18em] text-sunset-600">All-time India tracker</p>
+          <p className="mt-1 font-display text-2xl font-extrabold">{lifetime.visitedStates.size} of 36 states & UTs explored</p>
+          <p className="text-sm text-muted">{36 - lifetime.visitedStates.size} still to discover · tap to see what&apos;s waiting in each state</p>
+        </div>
+        <div className="h-3 w-full overflow-hidden rounded-full bg-navy-900/8 sm:w-64">
+          <div className="h-full rounded-full bg-gradient-to-r from-sunset-500 to-electric-500" style={{ width: `${(lifetime.visitedStates.size / 36) * 100}%` }} />
+        </div>
+      </Link>
+
+      <div className="mt-8 rounded-[32px] bg-cream-200/70 p-5 sm:p-8">
+        <NextAdventure cities={allCities} personality={stats.personality} topCategory={stats.topCategory} source="dashboard" limit={3} />
       </div>
 
       {years.length > 1 && (

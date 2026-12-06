@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { Toaster } from "sonner";
+import { ConsentBanner } from "@/components/consent-banner";
 import { getStore, type Store } from "@/lib/store";
 import type { AuthUser, Profile } from "@/lib/types";
 
@@ -67,6 +68,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
   return (
     <AuthContext.Provider value={value}>
       {children}
+      <ConsentBanner />
       <Toaster position="top-center" richColors closeButton toastOptions={{ style: { borderRadius: 16 } }} />
     </AuthContext.Provider>
   );

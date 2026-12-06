@@ -1,0 +1,533 @@
+{
+  "sohra-cherrapunji": {
+    "src": "/destinations/sohra-cherrapunji.jpg",
+    "width": 1600,
+    "height": 1229,
+    "author": "Vikramjit Kakati",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:NohKaLikai_Falls_V2_Wiki.jpg"
+  },
+  "mawlynnong": {
+    "src": "/destinations/mawlynnong.jpg",
+    "width": 1600,
+    "height": 1305,
+    "author": "Madhumita Das",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Mawlynnong_-_Cleanest_village_of_Asia.jpg"
+  },
+  "gangtok": {
+    "src": "/destinations/gangtok.jpg",
+    "width": 1600,
+    "height": 1200,
+    "author": "Ashinpt at enwiki",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Kangch-Goechala.jpg"
+  },
+  "yumthang-valley": {
+    "src": "/destinations/yumthang-valley.jpg",
+    "width": 1024,
+    "height": 768,
+    "author": "Joginder Pathak",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Yumthang_valley,_Lachung_Sikkim_India_2012.jpg"
+  },
+  "tawang": {
+    "src": "/destinations/tawang.jpg",
+    "width": 1024,
+    "height": 664,
+    "author": "Rumelade",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:TawangMonastery.jpg"
+  },
+  "ziro": {
+    "src": "/destinations/ziro.jpg",
+    "width": 1600,
+    "height": 1056,
+    "author": "Arunachal2007",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:A_cross_section_of_luch_green_valley_of_Ziro.jpg"
+  },
+  "loktak-lake": {
+    "src": "/destinations/loktak-lake.jpg",
+    "width": 1600,
+    "height": 1044,
+    "author": "Sudiptorana",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:The_Loktak_Lake.jpg"
+  },
+  "unakoti": {
+    "src": "/destinations/unakoti.jpg",
+    "width": 1600,
+    "height": 1200,
+    "author": "Barunghosh",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Unakoti_3.jpg"
+  },
+  "tirthan-valley": {
+    "src": "/destinations/tirthan-valley.jpg",
+    "width": 1600,
+    "height": 900,
+    "author": "Suresh Karia",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Himalayn_National_Park_01.jpg"
+  },
+  "manali": {
+    "src": "/destinations/manali.jpg",
+    "width": 1600,
+    "height": 1039,
+    "author": "Neerajsinghazm",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Manali_City.jpg"
+  },
+  "spiti-valley": {
+    "src": "/destinations/spiti-valley.jpg",
+    "width": 1600,
+    "height": 1065,
+    "author": "Pranav perspective",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:1000_Year_loop.jpg"
+  },
+  "bir-billing": {
+    "src": "/destinations/bir-billing.jpg",
+    "width": 1600,
+    "height": 899,
+    "author": "Fredi Bach from Switzerland",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:An_aerial_view_of_Bir,_Kangra_valley_sights_nature_culture_Himachal_Pradesh_India_2015.jpg"
+  },
+  "valley-of-flowers": {
+    "src": "/destinations/valley-of-flowers.jpg",
+    "width": 1600,
+    "height": 1067,
+    "author": "Original: Rohit Sharma Derivative work: UnpetitproleX",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Valley_of_flowers_national_park,_Uttarakhand,_India_03_(edit).jpg"
+  },
+  "auli": {
+    "src": "/destinations/auli.jpg",
+    "width": 1080,
+    "height": 1122,
+    "author": "Vaibhav 369",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Auli_Himalayas.jpg"
+  },
+  "munsiyari": {
+    "src": "/destinations/munsiyari.jpg",
+    "width": 1600,
+    "height": 1200,
+    "author": "Ashish Gupta from Noida, India",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Munsiari_IMG_20160617_132452119_(32987221606).jpg"
+  },
+  "rishikesh": {
+    "src": "/destinations/rishikesh.jpg",
+    "width": 1600,
+    "height": 1200,
+    "author": "VK1983",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Trayambakeshwar_Temple_VK.jpg"
+  },
+  "zanskar": {
+    "src": "/destinations/zanskar.jpg",
+    "width": 800,
+    "height": 532,
+    "author": "Corto Maltese 1999",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Zanskar_Valley.jpg"
+  },
+  "leh": {
+    "src": "/destinations/leh.jpg",
+    "width": 1600,
+    "height": 1200,
+    "author": "Anirvan Shukla",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Leh_City_seen_from_Shanti_Stupa.JPG"
+  },
+  "gulmarg": {
+    "src": "/destinations/gulmarg.jpg",
+    "width": 1600,
+    "height": 1066,
+    "author": "Anurag Kumar",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Ancient_Temple,_Gulmarg.jpg"
+  },
+  "hampi": {
+    "src": "/destinations/hampi.jpg",
+    "width": 1600,
+    "height": 800,
+    "author": "iMahesh",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Wide_angle_of_Galigopuram_of_Virupaksha_Temple,_Hampi_(04)_(cropped).jpg"
+  },
+  "mandu": {
+    "src": "/destinations/mandu.jpg",
+    "width": 1544,
+    "height": 1024,
+    "author": "Nvvchar",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Jahaz_Mahal_on_the_bank_of_Hauz-i-Shamsi.jpg"
+  },
+  "jaisalmer": {
+    "src": "/destinations/jaisalmer.jpg",
+    "width": 1600,
+    "height": 666,
+    "author": "Gérard Janot",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Jaisalmer_forteresse.jpg"
+  },
+  "udaipur": {
+    "src": "/destinations/udaipur.jpg",
+    "width": 1545,
+    "height": 1024,
+    "author": "Uri Sittan Tripo",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Udaipur_Lake_India.JPG"
+  },
+  "chettinad": {
+    "src": "/destinations/chettinad.jpg",
+    "width": 1600,
+    "height": 900,
+    "author": "User:Karthick jack",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:The_Chettinad_palace_karaikudi_2013-09-07_00-11.jpg"
+  },
+  "ramappa": {
+    "src": "/destinations/ramappa.jpg",
+    "width": 1600,
+    "height": 1136,
+    "author": "Nirav Lad",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Ramappa_Temple_(Human_Scale).jpg"
+  },
+  "konark": {
+    "src": "/destinations/konark.jpg",
+    "width": 1600,
+    "height": 1067,
+    "author": "Subham9423",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Konarka_Temple.jpg"
+  },
+  "lakshadweep": {
+    "src": "/destinations/lakshadweep.jpg",
+    "width": 1600,
+    "height": 989,
+    "author": "The.chhayachitrakar",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Bangaram_Island,_Lakshadweep_20160325-_DSC1780.jpg"
+  },
+  "swaraj-dweep": {
+    "src": "/destinations/swaraj-dweep.jpg",
+    "width": 1600,
+    "height": 1200,
+    "author": "Harvinder Chandigarh",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Radha_Nagar_beach,_Havelock_Island,_Andamn,_India-_Sun_set_view.jpg"
+  },
+  "alappuzha": {
+    "src": "/destinations/alappuzha.jpg",
+    "width": 1600,
+    "height": 1060,
+    "author": "Augustus Binu/ facebook",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Alappuzha_Boat_Beauty_W.jpg"
+  },
+  "kumarakom": {
+    "src": "/destinations/kumarakom.jpg",
+    "width": 1600,
+    "height": 1200,
+    "author": "Jigyasu",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Kumarkom.jpg"
+  },
+  "varanasi": {
+    "src": "/destinations/varanasi.jpg",
+    "width": 1600,
+    "height": 1200,
+    "author": "Ilya Mauter",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Varanasi_ghats_at_the_sunrise.JPG"
+  },
+  "bodh-gaya": {
+    "src": "/destinations/bodh-gaya.jpg",
+    "width": 1200,
+    "height": 1600,
+    "author": "Bpilgrim",
+    "license": "CC BY-SA 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:Mahabodhitemple.jpg"
+  },
+  "amritsar": {
+    "src": "/destinations/amritsar.jpg",
+    "width": 1600,
+    "height": 1067,
+    "author": "Shagil Kannur",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:The_Golden_Temple_of_Amrithsar_7.jpg"
+  },
+  "dandeli": {
+    "src": "/destinations/dandeli.jpg",
+    "width": 1600,
+    "height": 1200,
+    "author": "PiolAtif",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Kali_river_dandeli,_india.jpg"
+  },
+  "kutch": {
+    "src": "/destinations/kutch.jpg",
+    "width": 1600,
+    "height": 1200,
+    "author": "Superfast1111",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Rann_of_Kutch_-_White_Desert.jpg"
+  },
+  "chitrakote": {
+    "src": "/destinations/chitrakote.jpg",
+    "width": 1600,
+    "height": 1200,
+    "author": "Iamg at English Wikipedia",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Chitrakot_waterfalls.JPG"
+  },
+  "gandikota": {
+    "src": "/destinations/gandikota.jpg",
+    "width": 1600,
+    "height": 890,
+    "author": "Sudhakarbichali",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Indian_Grand_Canyon_Sudhakar_Bichali.jpg"
+  },
+  "chilika": {
+    "src": "/destinations/chilika.jpg",
+    "width": 1200,
+    "height": 675,
+    "author": "Government of Odisha",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Birds_eyeview_of_Chilika_Lake.jpg"
+  },
+  "ranthambore": {
+    "src": "/destinations/ranthambore.jpg",
+    "width": 1600,
+    "height": 1200,
+    "author": "THerrington",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Ranthambore_National_Park.JPG"
+  },
+  "kanha": {
+    "src": "/destinations/kanha.jpg",
+    "width": 1600,
+    "height": 1067,
+    "author": "Davidvraju",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Tiger_Kanha_National_Park.jpg"
+  },
+  "sundarbans": {
+    "src": "/destinations/sundarbans.jpg",
+    "width": 1600,
+    "height": 1067,
+    "author": "Soumyajit Nandy",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Sundarban_Tiger.jpg"
+  },
+  "munnar": {
+    "src": "/destinations/munnar.jpg",
+    "width": 1600,
+    "height": 1067,
+    "author": "Kondephy",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Munnar_Overview.jpg"
+  },
+  "majuli": {
+    "src": "/destinations/majuli.jpg",
+    "width": 1600,
+    "height": 1060,
+    "author": "Dhrubazaan Photography",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Doriya_River_of_Majuli.jpg"
+  },
+  "kaziranga": {
+    "src": "/destinations/kaziranga.jpg",
+    "width": 1600,
+    "height": 1067,
+    "author": "Diganta Talukdar",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Beauty_of_Kaziranga_National_Park.jpg"
+  },
+  "dzukou-valley": {
+    "src": "/destinations/dzukou-valley.jpg",
+    "width": 1600,
+    "height": 900,
+    "author": "Original: Samudra Bikash Hazarika Derivative work: UnpetitproleX",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Breathtaking_beauty_of_Dzukou_Valley_in_Manipur-Nagaland_border_(edit).jpg"
+  },
+  "chopta-tungnath": {
+    "src": "/destinations/chopta-tungnath.jpg",
+    "width": 1600,
+    "height": 1200,
+    "author": "Varun Shiv Kapur",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Tungnath_temple.jpg"
+  },
+  "badami": {
+    "src": "/destinations/badami.jpg",
+    "width": 1200,
+    "height": 1600,
+    "author": "Dineshkannambadi (talk) 03:35, 13 August 2008 (UTC)",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Vishnu_image_inside_cave_number_3_in_Badami.jpg"
+  },
+  "khajuraho": {
+    "src": "/destinations/khajuraho.jpg",
+    "width": 1600,
+    "height": 1117,
+    "author": "PLBechly",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:1_Khajuraho.jpg"
+  },
+  "orchha": {
+    "src": "/destinations/orchha.jpg",
+    "width": 1600,
+    "height": 1200,
+    "author": "Yann (talk)",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Chaturbhuj_Temple,_Orchha.jpg"
+  },
+  "gokarna": {
+    "src": "/destinations/gokarna.jpg",
+    "width": 800,
+    "height": 580,
+    "author": "Aleksriis",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Delight_india.jpg"
+  },
+  "varkala": {
+    "src": "/destinations/varkala.jpg",
+    "width": 1136,
+    "height": 752,
+    "author": "Devender Goyal",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Varkala_Beach,_Varkala,_Kerala.jpg"
+  },
+  "tarkarli": {
+    "src": "/destinations/tarkarli.jpg",
+    "width": 1417,
+    "height": 945,
+    "author": "Rohit Keluskar",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Tarkarli_Photo_by_Sandeep_Wairkar.jpg"
+  },
+  "lonar": {
+    "src": "/destinations/lonar.jpg",
+    "width": 1600,
+    "height": 700,
+    "author": "Aditya Laghate",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Lonar_Crater,_Panorama.jpg"
+  },
+  "kaas-plateau": {
+    "src": "/destinations/kaas-plateau.jpg",
+    "width": 1600,
+    "height": 839,
+    "author": "Parabsachin",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Kaas-7016.jpg"
+  },
+  "mahabaleshwar": {
+    "src": "/destinations/mahabaleshwar.jpg",
+    "width": 1600,
+    "height": 889,
+    "author": "Amitban77",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:MAHABALESWAR_LANDSCAPE.jpg"
+  },
+  "coorg": {
+    "src": "/destinations/coorg.jpg",
+    "width": 1600,
+    "height": 1067,
+    "author": "Jyotirmoy",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Tadiandamol_Valley,_Western_Ghats.jpg"
+  },
+  "ajanta-ellora": {
+    "src": "/destinations/ajanta-ellora.jpg",
+    "width": 1600,
+    "height": 1067,
+    "author": "Vyacheslav Argenberg",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Ellora_Caves,_India,_Kailasa_Temple.jpg"
+  },
+  "madurai": {
+    "src": "/destinations/madurai.jpg",
+    "width": 656,
+    "height": 815,
+    "author": "N. Vivekananthamoorthy",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Golden_Lily_Pond_and_South_Gopuram_at_Meenakshi_Amman_Temple_,_Madurai.jpg"
+  },
+  "puri": {
+    "src": "/destinations/puri.jpg",
+    "width": 1600,
+    "height": 1119,
+    "author": "Krupasindhu Muduli",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Puri_Ratha_Yatra.jpg"
+  }
+}

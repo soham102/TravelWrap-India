@@ -5,6 +5,8 @@ import { PHOTO_BUCKET } from "../config";
 import { getSupabase } from "../supabase/client";
 import type { AuthUser, Destination, Invitation, Photo, Profile, Trip, TripInput, WrappedRecord } from "../types";
 import { haversineKm, uid } from "../utils";
+import type { UserPreferences } from "../tourism/types";
+import { readLocalPreferences, sanitizePreferences, writeLocalPreferences } from "./preferences";
 import type { InviteResult, Store } from "./types";
 
 interface TripRow {
@@ -299,6 +301,49 @@ export class SupabaseStore implements Store {
       .single();
     fail(error);
     return data as WrappedRecord;
+  }
+
+  /* ───────── Preferences ─────────
+   * Stored in `travel_preferences` (migration 0003). If that migration hasn't been applied yet the
+   * calls fall back to this browser's storage so the product keeps working. */
+
+  async getPreferences(): Promise<UserPreferences> {
+    const u = await this.getUser();
+    if (!u) return sanitizePreferences(null);
+    const { data, error } = await this.sb
+      .from("travel_preferences")
+      .select("experiences, categories, budget, visited_places, wishlist, insights_consent, onboarded_at")
+      .eq("user_id", u.id)
+      .maybeSingle();
+    if (error) return readLocalPreferences(u.id);
+    if (!data) return readLocalPreferences(u.id);
+    return sanitizePreferences({
+      experiences: data.experiences,
+      categories: data.categories,
+      budget: data.budget,
+      visitedPlaces: data.visited_places,
+      wishlist: data.wishlist,
+      insightsConsent: data.insights_consent,
+      onboardedAt: data.onboarded_at,
+    });
+  }
+
+  async savePreferences(prefs: UserPreferences): Promise<UserPreferences> {
+    const u = await this.requireUser();
+    const clean = sanitizePreferences(prefs);
+    writeLocalPreferences(u.id, clean);
+    const { error } = await this.sb.from("travel_preferences").upsert({
+      user_id: u.id,
+      experiences: clean.experiences,
+      categories: clean.categories,
+      budget: clean.budget,
+      visited_places: clean.visitedPlaces,
+      wishlist: clean.wishlist,
+      insights_consent: clean.insightsConsent,
+      onboarded_at: clean.onboardedAt,
+    });
+    if (error && !/travel_preferences|schema cache|does not exist/i.test(error.message)) throw new Error(error.message);
+    return clean;
   }
 
   /* ───────── Invitations ───────── */

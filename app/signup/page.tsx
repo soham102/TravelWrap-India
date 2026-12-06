@@ -4,7 +4,7 @@ import { MailCheck } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import * as React from "react";
-import { AuthLayout } from "@/components/auth-layout";
+import { AuthLayout, nextPath } from "@/components/auth-layout";
 import { GoogleSignIn } from "@/components/google-sign-in";
 import { REF_KEY, useAuth } from "@/components/providers";
 import { Button } from "@/components/ui/button";
@@ -22,6 +22,7 @@ export default function SignupPage() {
   const [busy, setBusy] = React.useState(false);
   const [sentTo, setSentTo] = React.useState<string | null>(null);
   const [referred, setReferred] = React.useState(false);
+  const justSignedUp = React.useRef(false);
 
   React.useEffect(() => {
     try {
@@ -32,7 +33,7 @@ export default function SignupPage() {
   }, []);
 
   React.useEffect(() => {
-    if (!loading && user && !sentTo) router.replace("/dashboard");
+    if (!loading && user && !sentTo && !justSignedUp.current) router.replace(nextPath());
   }, [loading, user, router, sentTo]);
 
   const submit = async (e: React.FormEvent) => {
@@ -47,11 +48,13 @@ export default function SignupPage() {
     if (Object.keys(errs).length) return;
     setBusy(true);
     try {
+      justSignedUp.current = true;
       const { needsConfirmation } = await store.signUp(email.trim(), password, name.trim());
       track("signup", { referred, method: "email" });
       if (needsConfirmation) setSentTo(email.trim());
-      else router.replace("/dashboard?welcome=1");
+      else router.replace(`/onboarding?next=${encodeURIComponent(nextPath("/dashboard?welcome=1"))}`);
     } catch (err) {
+      justSignedUp.current = false;
       setErrors({ form: errorMessage(err) });
     } finally {
       setBusy(false);

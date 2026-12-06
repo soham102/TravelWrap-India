@@ -4,6 +4,8 @@ import { MAX_INVITES_PER_DAY } from "../config";
 import type { AuthUser, Invitation, Photo, Profile, Trip, TripInput, WrappedRecord } from "../types";
 import { isValidEmail, uid } from "../utils";
 import { buildInviteMailto, referralLink } from "../invite";
+import type { UserPreferences } from "../tourism/types";
+import { readLocalPreferences, sanitizePreferences, writeLocalPreferences } from "./preferences";
 import type { InviteResult, Store } from "./types";
 
 /**
@@ -252,6 +254,21 @@ export class LocalStore implements Store {
     rec.public_slug = isPublic ? "local" : null;
     this.save(db);
     return rec;
+  }
+
+  /* ───────── Preferences ───────── */
+
+  async getPreferences() {
+    const id = this.session();
+    return id ? readLocalPreferences(id) : sanitizePreferences(null);
+  }
+
+  async savePreferences(prefs: UserPreferences) {
+    const id = this.session();
+    if (!id) throw new Error("Please log in again");
+    const clean = sanitizePreferences(prefs);
+    writeLocalPreferences(id, clean);
+    return clean;
   }
 
   /* ───────── Invitations ───────── */

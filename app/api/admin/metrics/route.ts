@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { computeProductMetrics } from "@/lib/product-metrics";
 import { adminClient, bearer, userClient } from "@/lib/supabase/server";
 
 const EVENT_NAMES = [
@@ -13,6 +14,18 @@ const EVENT_NAMES = [
   "invite_sent",
   "referral_signup",
   "demo_view",
+  "onboarding_completed",
+  "recap_completed",
+  "recommendation_impression",
+  "recommendation_click",
+  "destination_view",
+  "explore_interaction",
+  "campaign_view",
+  "campaign_share",
+  "return_visit",
+  "place_marked_visited",
+  "wishlist_add",
+  "insights_view",
 ] as const;
 
 export async function GET(req: Request) {
@@ -30,7 +43,7 @@ export async function GET(req: Request) {
   const n = async (q: PromiseLike<{ count: number | null }>) => (await q).count ?? 0;
 
   const since = new Date(Date.now() - 14 * 86_400_000).toISOString();
-  const [users, trips, invitations, accepted, referred, wrappedRows, engagedRows, recent, ...eventCounts] = await Promise.all([
+  const [users, trips, invitations, accepted, referred, wrappedRows, engagedRows, recent, funnelRows, ...eventCounts] = await Promise.all([
     n(head("profiles")),
     n(head("trips")),
     n(head("invitations")),
@@ -39,6 +52,8 @@ export async function GET(req: Request) {
     db.from("travel_wrapped").select("user_id").limit(50000),
     db.from("events").select("user_id").in("name", ["story_download", "share_click"]).not("user_id", "is", null).limit(50000),
     db.from("events").select("name, created_at").gte("created_at", since).limit(50000),
+    // Only the columns the metrics need — no props beyond what's required, no PII.
+    db.from("events").select("name, user_id, anon_id").in("name", [...EVENT_NAMES]).order("created_at", { ascending: false }).limit(100000),
     ...EVENT_NAMES.map((name) => n(head("events").eq("name", name))),
   ]);
 
@@ -52,6 +67,10 @@ export async function GET(req: Request) {
     if (days[d]) days[d][e.name] = (days[d][e.name] ?? 0) + 1;
   }
 
+  const product = computeProductMetrics(
+    ((funnelRows.data ?? []) as { name: string; user_id: string | null; anon_id: string | null }[]).map((e) => ({ name: e.name, actor: e.user_id ?? e.anon_id ?? "" })),
+  );
+
   return NextResponse.json({
     users,
     trips,
@@ -62,5 +81,6 @@ export async function GET(req: Request) {
     referred,
     events: Object.fromEntries(EVENT_NAMES.map((name, i) => [name, eventCounts[i] as number])),
     daily: Object.entries(days).map(([date, v]) => ({ date, ...v })),
+    product,
   });
 }

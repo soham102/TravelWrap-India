@@ -11,7 +11,8 @@ import { AnimateCtx } from "@/components/story/primitives";
 import type { StoryData } from "@/components/story/slides";
 import { StoryViewer } from "@/components/story/story-viewer";
 import { Button, buttonVariants } from "@/components/ui/button";
-import { trackOnce } from "@/lib/analytics";
+import { NextAdventure } from "@/components/explore/next-adventure";
+import { track, trackOnce } from "@/lib/analytics";
 import { statsToPoints } from "@/lib/hooks";
 import { cn, plural } from "@/lib/utils";
 import { shareLine } from "@/lib/wrapped/compute";
@@ -27,7 +28,20 @@ export function PublicWrapped({ s, mode, viewKey, journeyHref }: { s: StoryData;
   return (
     <div className="min-h-screen bg-navy-950 text-cream-100">
       {stage}
-      {viewer && <StoryViewer s={s} onClose={() => setViewer(false)} />}
+      {viewer && (
+        <StoryViewer
+          s={s}
+          onClose={() => setViewer(false)}
+          onComplete={() => track("recap_completed", { mode, year: s.year })}
+          endCta={{
+            label: "Where to next?",
+            onClick: () => {
+              setViewer(false);
+              requestAnimationFrame(() => document.getElementById("next-adventure")?.scrollIntoView({ behavior: "smooth" }));
+            },
+          }}
+        />
+      )}
       {mode === "demo" && (
         <div className="bg-sun-400 px-4 py-2 text-center text-sm font-bold text-navy-900">
           Sample data — this is what your Travel Wrapped looks like. <Link href="/signup" className="underline">Make yours →</Link>
@@ -107,6 +121,19 @@ export function PublicWrapped({ s, mode, viewKey, journeyHref }: { s: StoryData;
             </Button>
           </div>
         </div>
+      </section>
+
+      <section id="next-adventure" className="mx-auto max-w-6xl scroll-mt-6 px-5 pb-16">
+        <NextAdventure
+          cities={s.cities}
+          personality={s.personality}
+          topCategory={s.topCategory}
+          source={mode === "demo" ? "demo_wrapped" : "public_wrapped"}
+          tone="dark"
+          usePrefs={false}
+          title={mode === "demo" ? "Your Next Adventure Awaits." : "Inspired? Here's where to go next."}
+          intro={`Based on ${mode === "demo" ? "this sample" : `${s.ownerName}'s`} ${s.year} — ${s.personality.title}. Destinations ${mode === "demo" ? "this traveller hasn't" : "they haven't"} been to yet, matched to the way they travel.`}
+        />
       </section>
 
       <section className="mx-auto max-w-6xl px-5 pb-16">

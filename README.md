@@ -40,6 +40,22 @@ Users can create their Travel Wrapped using their travel details, without making
 
 **The goal is simple: turn your travel history into a story worth revisiting and sharing.**
 
+## 🇮🇳 India Tourism Edition
+
+- **Explore India** (/explore): 59 curated destinations with detail pages, filters, rails and official tourism links.
+- **Your Next Adventure Awaits**: recommendations on the dashboard and at the end of every recap. Places already visited are never suggested.
+- **My India tracker** (/map): an all-time state and destination map. Visited data only comes from the user's trips and marks.
+- **Campaigns** (/campaigns) and **India Travel Wrapped** (/india): demonstration campaign pages.
+- **Tourism Insights** (/insights): a prototype dashboard. It shows clearly labelled synthetic data by default; admins can switch to consented, k-anonymised (k ≥ 5) platform data.
+- **Onboarding** (/onboarding): optional, skippable travel history and preferences.
+
+Setup:
+1. Run `supabase/migrations/0003_discovery_insights.sql` in the Supabase SQL editor. It creates `travel_preferences`, the new event names and the `tourism_insights` function. Until it runs, preferences fall back to the browser and new events are dropped silently.
+2. Set `SUPABASE_SERVICE_ROLE_KEY` and `ADMIN_EMAILS` for /admin and platform insights.
+3. Destination photos are self-hosted from Wikimedia Commons (credits at /credits). To refresh them, run `node scripts/fetch-destination-photos.mjs [--force]`.
+
+Travel Wrapped is independent and not affiliated with the Ministry of Tourism or any state tourism board.
+
 ## 🛠️ Technology
 
 Travel Wrapped is developed as a web-based travel storytelling application.
